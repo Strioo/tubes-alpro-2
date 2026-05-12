@@ -1,0 +1,62 @@
+// File ui menyediakan fungsi pembantu untuk input dan tampilan terminal.
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+// reader membaca input dari terminal secara konsisten di seluruh aplikasi.
+var reader = bufio.NewReader(os.Stdin)
+
+// ReadLine membaca satu baris input pengguna dan menghapus spasi di awal/akhir.
+func ReadLine() string {
+	text, _ := reader.ReadString('\n')
+	return strings.TrimSpace(text)
+}
+
+// DisplayHeader menampilkan judul utama aplikasi.
+func DisplayHeader() {
+	fmt.Println()
+	fmt.Println("++++++++++++++++++++++++++++++++++++++++++++++++++++")
+	fmt.Println("+++     SIKAS - Sistem Informasi Kas Mahasiswa    +++")
+	fmt.Println("++++++++++++++++++++++++++++++++++++++++++++++++++++")
+	fmt.Println()
+}
+
+// DisplaySectionHeader menampilkan judul bagian dengan garis pembatas.
+func DisplaySectionHeader(title string) {
+	fmt.Println()
+	fmt.Println("======================================================")
+	padding := (52 - len(title)) / 2
+	fmt.Printf("%s%s\n", strings.Repeat(" ", padding), title)
+	fmt.Println("======================================================")
+}
+
+// DisplaySuccess menampilkan pesan keberhasilan.
+func DisplaySuccess(msg string) {
+	fmt.Printf("[SUKSES] %s\n", msg)
+}
+
+// DisplayError menampilkan pesan kesalahan.
+func DisplayError(msg string) {
+	fmt.Printf("[ERROR]  %s\n", msg)
+}
+
+// DisplayInfo menampilkan pesan informasi.
+func DisplayInfo(msg string) {
+	fmt.Printf("[INFO]   %s\n", msg)
+}
+
+// PressEnterToContinue memberi jeda sampai pengguna menekan Enter.
+func PressEnterToContinue() {
+	fmt.Print("\nTekan Enter untuk melanjutkan...")
+	ReadLine()
+}
+
+// PrintLine mencetak garis pemisah horizontal.
+func PrintLine() {
+	fmt.Println("------------------------------------------------------")
+}
