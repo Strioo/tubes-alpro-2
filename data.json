@@ -1,0 +1,90 @@
+{
+  "students": [
+    {
+      "id": "S001",
+      "name": "Wahid Satrio Aji",
+      "nim": "109082500005"
+    },
+    {
+      "id": "S002",
+      "name": "Andi Pratama",
+      "nim": "109082500006"
+    },
+    {
+      "id": "S003",
+      "name": "Budi Santoso",
+      "nim": "109082500007"
+    },
+    {
+      "id": "S004",
+      "name": "Citra Lestari",
+      "nim": "109082500008"
+    },
+    {
+      "id": "S005",
+      "name": "Dewi Anggraini",
+      "nim": "109082500009"
+    }
+  ],
+  "payments": [
+    {
+      "id": "P001",
+      "student_id": "S001",
+      "amount": 50000,
+      "payment_date": "05-01-2025",
+      "month": 1,
+      "year": 2025,
+      "note": "Iuran bulan Januari"
+    },
+    {
+      "id": "P002",
+      "student_id": "S001",
+      "amount": 50000,
+      "payment_date": "05-02-2025",
+      "month": 2,
+      "year": 2025,
+      "note": "Iuran bulan Februari"
+    },
+    {
+      "id": "P003",
+      "student_id": "S002",
+      "amount": 50000,
+      "payment_date": "06-01-2025",
+      "month": 1,
+      "year": 2025,
+      "note": "Iuran bulan Januari"
+    },
+    {
+      "id": "P004",
+      "student_id": "S003",
+      "amount": 50000,
+      "payment_date": "07-01-2025",
+      "month": 1,
+      "year": 2025,
+      "note": "Iuran bulan Januari"
+    },
+    {
+      "id": "P005",
+      "student_id": "S003",
+      "amount": 50000,
+      "payment_date": "07-02-2025",
+      "month": 2,
+      "year": 2025,
+      "note": "Iuran bulan Februari"
+    },
+    {
+      "id": "P006",
+      "student_id": "S003",
+      "amount": 50000,
+      "payment_date": "07-03-2025",
+      "month": 3,
+      "year": 2025,
+      "note": "Iuran bulan Maret"
+    }
+  ],
+  "monthly_due": 50000,
+  "start_year": 2025,
+  "start_month": 1,
+  "student_id_counter": 6,
+  "payment_id_counter": 7
+}

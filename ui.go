@@ -5,6 +5,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"os/exec"
+	"runtime"
 	"strings"
 )
 
@@ -15,6 +17,24 @@ var reader = bufio.NewReader(os.Stdin)
 func ReadLine() string {
 	text, _ := reader.ReadString('\n')
 	return strings.TrimSpace(text)
+}
+
+// ClearScreen membersihkan layar terminal agar tampilan menu tidak menumpuk.
+func ClearScreen() {
+	command := "clear"
+	args := []string{}
+
+	if runtime.GOOS == "windows" {
+		command = "cmd"
+		args = []string{"/c", "cls"}
+	}
+
+	cmd := exec.Command(command, args...)
+	cmd.Stdout = os.Stdout
+
+	if err := cmd.Run(); err != nil {
+		fmt.Print("\033[H\033[2J")
+	}
 }
 
 // DisplayHeader menampilkan judul utama aplikasi.
@@ -54,6 +74,7 @@ func DisplayInfo(msg string) {
 func PressEnterToContinue() {
 	fmt.Print("\nTekan Enter untuk melanjutkan...")
 	ReadLine()
+	ClearScreen()
 }
 
 // PrintLine mencetak garis pemisah horizontal.

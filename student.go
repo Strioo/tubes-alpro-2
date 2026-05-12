@@ -8,6 +8,7 @@ import (
 
 // AddStudent menambahkan data mahasiswa baru ke dalam sistem.
 func AddStudent() {
+	ClearScreen()
 	DisplaySectionHeader("TAMBAH MAHASISWA")
 
 	fmt.Print("Nama Mahasiswa : ")
@@ -39,11 +40,18 @@ func AddStudent() {
 	}
 
 	Students = append(Students, newStudent)
+	if err := SaveData(); err != nil {
+		DisplayError(fmt.Sprintf("Mahasiswa berhasil ditambahkan, tetapi data gagal disimpan ke JSON: %v", err))
+		return
+	}
+
 	DisplaySuccess(fmt.Sprintf("Mahasiswa '%s' berhasil ditambahkan! (ID: %s)", name, newStudent.ID))
 }
 
 // EditStudent mengubah nama atau NIM mahasiswa berdasarkan ID.
 func EditStudent() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa yang terdaftar!")
 		return
@@ -88,11 +96,18 @@ func EditStudent() {
 		Students[idx].NIM = newNIM
 	}
 
+	if err := SaveData(); err != nil {
+		DisplayError(fmt.Sprintf("Data mahasiswa berhasil diperbarui, tetapi gagal disimpan ke JSON: %v", err))
+		return
+	}
+
 	DisplaySuccess("Data mahasiswa berhasil diperbarui!")
 }
 
 // DeleteStudent menghapus data mahasiswa beserta seluruh riwayat pembayarannya.
 func DeleteStudent() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa yang terdaftar!")
 		return
@@ -131,6 +146,11 @@ func DeleteStudent() {
 		}
 	}
 	Payments = newPayments
+
+	if err := SaveData(); err != nil {
+		DisplayError(fmt.Sprintf("Mahasiswa berhasil dihapus, tetapi data gagal disimpan ke JSON: %v", err))
+		return
+	}
 
 	DisplaySuccess(fmt.Sprintf("Mahasiswa '%s' dan seluruh riwayat pembayarannya berhasil dihapus!", studentName))
 }

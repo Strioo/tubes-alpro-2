@@ -57,6 +57,8 @@ func InsertionSortByTunggakan(students []Student) []Student {
 
 // RunSelectionSortByName menjalankan Selection Sort berdasarkan nama dan menampilkan hasilnya.
 func RunSelectionSortByName() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa yang terdaftar!")
 		return
@@ -77,6 +79,8 @@ func RunSelectionSortByName() {
 
 // RunInsertionSortByTunggakan menjalankan Insertion Sort berdasarkan tunggakan dan menampilkan hasilnya.
 func RunInsertionSortByTunggakan() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa yang terdaftar!")
 		return

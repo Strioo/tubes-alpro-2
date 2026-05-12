@@ -5,6 +5,6 @@ package main
 // main menjalankan aplikasi SIKAS dari inisialisasi data hingga menu utama.
 func main() {
 	Init()
-	DisplayHeader()
+	ClearScreen()
 	ShowMainMenu()
 }

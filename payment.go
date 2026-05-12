@@ -9,6 +9,8 @@ import (
 
 // RecordPayment mencatat pembayaran iuran bulanan seorang mahasiswa.
 func RecordPayment() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa yang terdaftar!")
 		return
@@ -91,6 +93,10 @@ func RecordPayment() {
 	}
 
 	Payments = append(Payments, newPayment)
+	if err := SaveData(); err != nil {
+		DisplayError(fmt.Sprintf("Pembayaran berhasil dicatat, tetapi data gagal disimpan ke JSON: %v", err))
+		return
+	}
 
 	DisplaySuccess(fmt.Sprintf(
 		"Pembayaran Rp %.0f untuk %s bulan %02d/%d berhasil dicatat! (ID: %s)",
