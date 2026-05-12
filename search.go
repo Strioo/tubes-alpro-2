@@ -55,6 +55,8 @@ func BinarySearchUnpaid(keyword string) *Student {
 
 // RunSequentialSearch menjalankan pencarian sequential melalui input pengguna.
 func RunSequentialSearch() {
+	ClearScreen()
+
 	if len(GetUnpaidStudents()) == 0 {
 		DisplayInfo("Semua mahasiswa sudah melunasi iuran! Tidak ada data untuk dicari.")
 		return
@@ -87,6 +89,8 @@ func RunSequentialSearch() {
 
 // RunBinarySearch menjalankan pencarian binary melalui input pengguna.
 func RunBinarySearch() {
+	ClearScreen()
+
 	if len(GetUnpaidStudents()) == 0 {
 		DisplayInfo("Semua mahasiswa sudah melunasi iuran! Tidak ada data untuk dicari.")
 		return

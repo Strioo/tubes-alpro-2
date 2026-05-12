@@ -10,6 +10,7 @@ import (
 // ShowMainMenu menampilkan menu utama dan mengarahkan pilihan pengguna.
 func ShowMainMenu() {
 	for {
+		ClearScreen()
 		printMainMenu()
 
 		fmt.Print("Pilihan Anda: ")
@@ -30,6 +31,7 @@ func ShowMainMenu() {
 		case "6":
 			showSettingsMenu()
 		case "0":
+			ClearScreen()
 			fmt.Println()
 			fmt.Println("++++++++++++++++++++++++++++++++++++++++++++++++++++")
 			fmt.Println("+++      Terima kasih telah menggunakan SIKAS!     +++")
@@ -62,6 +64,7 @@ func printMainMenu() {
 // showStudentMenu menampilkan submenu untuk mengelola data mahasiswa.
 func showStudentMenu() {
 	for {
+		ClearScreen()
 		DisplaySectionHeader("MANAJEMEN MAHASISWA")
 		fmt.Println("  1. Tambah Mahasiswa")
 		fmt.Println("  2. Ubah Data Mahasiswa")
@@ -80,6 +83,7 @@ func showStudentMenu() {
 		case "3":
 			DeleteStudent()
 		case "4":
+			ClearScreen()
 			DisplaySectionHeader("DAFTAR SEMUA MAHASISWA")
 			ListStudents()
 		case "0":
@@ -94,6 +98,7 @@ func showStudentMenu() {
 // showPaymentMenu menampilkan submenu untuk pencatatan dan riwayat pembayaran.
 func showPaymentMenu() {
 	for {
+		ClearScreen()
 		DisplaySectionHeader("MANAJEMEN PEMBAYARAN")
 		fmt.Println("  1. Catat Pembayaran Iuran")
 		fmt.Println("  2. Lihat Riwayat Pembayaran")
@@ -121,6 +126,8 @@ func showPaymentMenu() {
 
 // showPaymentStatusPerStudent menampilkan status pembayaran setiap mahasiswa.
 func showPaymentStatusPerStudent() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa!")
 		return
@@ -150,6 +157,7 @@ func showPaymentStatusPerStudent() {
 // showSearchMenu menampilkan pilihan algoritma pencarian data.
 func showSearchMenu() {
 	for {
+		ClearScreen()
 		DisplaySectionHeader("PENCARIAN DATA")
 		fmt.Println("  1. Sequential Search (Mahasiswa Belum Bayar)")
 		fmt.Println("  2. Binary Search (Mahasiswa Belum Bayar)")
@@ -175,6 +183,7 @@ func showSearchMenu() {
 // showSortMenu menampilkan pilihan algoritma pengurutan data.
 func showSortMenu() {
 	for {
+		ClearScreen()
 		DisplaySectionHeader("PENGURUTAN DATA")
 		fmt.Println("  1. Selection Sort (berdasarkan Nama A-Z)")
 		fmt.Println("  2. Insertion Sort (berdasarkan Total Tunggakan)")
@@ -200,6 +209,7 @@ func showSortMenu() {
 // showSettingsMenu menampilkan pengaturan nominal iuran dan periode awal kas.
 func showSettingsMenu() {
 	for {
+		ClearScreen()
 		DisplaySectionHeader("PENGATURAN SISTEM")
 		fmt.Printf("  Iuran Saat Ini     : Rp %.0f/bulan\n", MonthlyDue)
 		fmt.Printf("  Periode Mulai      : %02d/%d\n", StartMonth, StartYear)
@@ -228,6 +238,9 @@ func showSettingsMenu() {
 
 // changeMonthlyDue mengubah nominal iuran bulanan.
 func changeMonthlyDue() {
+	ClearScreen()
+	DisplaySectionHeader("UBAH NOMINAL IURAN BULANAN")
+
 	fmt.Printf("Nominal iuran saat ini : Rp %.0f\n", MonthlyDue)
 	fmt.Print("Masukkan nominal iuran baru: Rp ")
 	input := ReadLine()
@@ -242,6 +255,9 @@ func changeMonthlyDue() {
 
 // changeStartPeriod mengubah bulan dan tahun awal pengumpulan iuran.
 func changeStartPeriod() {
+	ClearScreen()
+	DisplaySectionHeader("UBAH PERIODE MULAI PENGUMPULAN")
+
 	fmt.Printf("Periode mulai saat ini : %02d/%d\n", StartMonth, StartYear)
 
 	fmt.Print("Masukkan bulan mulai baru (1-12): ")

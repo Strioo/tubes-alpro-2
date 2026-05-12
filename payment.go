@@ -9,6 +9,8 @@ import (
 
 // RecordPayment mencatat pembayaran iuran bulanan seorang mahasiswa.
 func RecordPayment() {
+	ClearScreen()
+
 	if len(Students) == 0 {
 		DisplayError("Belum ada data mahasiswa yang terdaftar!")
 		return
@@ -100,6 +102,8 @@ func RecordPayment() {
 
 // ListPayments menampilkan seluruh riwayat pembayaran dalam format tabel.
 func ListPayments() {
+	ClearScreen()
+
 	if len(Payments) == 0 {
 		DisplayInfo("Belum ada riwayat pembayaran.")
 		return

@@ -5,6 +5,8 @@ import "fmt"
 
 // ShowStatistics menampilkan ringkasan jumlah mahasiswa, status pembayaran, saldo, dan tunggakan.
 func ShowStatistics() {
+	ClearScreen()
+
 	fmt.Println()
 	fmt.Println("++++++++++++++++++++++++++++++++++++++++++++++++++++")
 	fmt.Println("+++     SIKAS - Sistem Informasi Kas Mahasiswa    +++")
